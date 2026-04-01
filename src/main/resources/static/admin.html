@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Linktree</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>🔧 Admin Panel</h1>
+    <div class="card">
+        <input type="text" id="title" placeholder="Titlu Link (ex: Instagram)">
+        <input type="text" id="url" placeholder="URL complet (https://...)">
+        <button class="link-btn" onclick="addLink()">Adaugă Link</button>
+    </div>
+    <a href="index.html" style="color: gray; display: block; margin-top: 20px;">← Înapoi la profil</a>
+</div>
+
+<script>
+    async function addLink() {
+        const title = document.getElementById('title').value;
+        const url = document.getElementById('url').value;
+        if(!title || !url) return alert("Completează tot!");
+
+        await fetch('/api/user/Teodor/add-link', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, url })
+        });
+        window.location.href = "index.html";
+    }
+</script>
+</body>
+</html>
